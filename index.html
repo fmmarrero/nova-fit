@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOVA | Suplementos y Accesorios Fitness</title>
+
+  <meta name="description" content="Catálogo de suplementos y accesorios fitness NOVA. Proteínas, creatina, vitaminas, fajas, bolsos y más. Reserva por WhatsApp.">
+  <meta name="keywords" content="suplementos fitness, proteína, creatina, vitaminas, fajas, bolsos deportivos, Cuba, gimnasio">
+  <meta name="author" content="NOVA Fit Shop">
+
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="canonical" href="https://nova-fit.shop/">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="NOVA | Suplementos y Accesorios Fitness">
+  <meta property="og:description" content="Catálogo de suplementos y accesorios fitness de la más alta calidad. ¡Haz tu pedido por WhatsApp!">
+  <meta property="og:image" content="https://nova-fit.shop/img/portada_nova.jpg">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nova-fit.shop/">
+  <meta property="og:locale" content="es_CU">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NOVA | Suplementos y Accesorios Fitness">
+  <meta name="twitter:description" content="Catálogo de suplementos y accesorios fitness. Reserva por WhatsApp.">
+  <meta name="twitter:image" content="https://nova-fit.shop/img/portada_nova.jpg">
+
+  <meta name="theme-color" content="#121212">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Store",
+    "name": "NOVA Fit Shop",
+    "description": "Suplementos y accesorios fitness de la más alta calidad.",
+    "url": "https://nova-fit.shop/",
+    "image": "https://nova-fit.shop/img/portada_nova.jpg",
+    "telephone": "+5354436879",
+    "priceRange": "$$",
+    "sameAs": ["https://www.instagram.com/nova_fit.shop/"]
+  }
+  </script>
+</head>
+<body>
+  <a href="#catalogo" class="skip-link">Saltar al catálogo</a>
+
+  <!-- HEADER STICKY -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#" class="header-logo" aria-label="NOVA Fit Shop, ir al inicio">NOVA</a>
+
+      <nav class="header-nav" aria-label="Navegación principal">
+        <a href="#suplementos">Suplementos</a>
+        <a href="#accesorios">Accesorios</a>
+        <a href="#como-comprar">Cómo comprar</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="header-icon-btn header-cart-btn" id="headerCartBtn" aria-label="Abrir carrito de compras">
+          <i class="fas fa-shopping-cart" aria-hidden="true"></i>
+          <span id="cartCount" class="cart-count" aria-live="polite">0</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="header-search-row">
+      <div class="search-wrapper">
+        <i class="fas fa-search search-icon" aria-hidden="true"></i>
+        <label for="searchInput" class="visually-hidden">Buscar productos</label>
+        <input type="search" id="searchInput" placeholder="Buscar producto (ej. Proteína, Faja...)" autocomplete="off">
+        <button type="button" id="searchClearBtn" class="search-clear-btn" aria-label="Limpiar búsqueda" hidden>
+          <i class="fas fa-times" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="active-filters" id="activeFilters" role="status" aria-live="polite"></div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero-section">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+       <div class="hero-logo-image">
+  <div class="hero-logo-image">
+  <img src="img/logo-nova.png" alt="NOVA | Suplementos & Accesorios Fitness">
+  </div>
+        <div class="hero-social">
+          <a href="https://www.instagram.com/nova_fit.shop/" target="_blank" rel="noopener noreferrer">@NOVA_FIT.SHOP</a>
+        </div>
+        <div class="hero-cta">
+          <a href="#catalogo" class="btn btn-primary">Explorar catálogo</a>
+          <button type="button" onclick="shareCatalog()" class="btn btn-secondary">
+            <i class="fas fa-share-alt" aria-hidden="true"></i> Compartir catálogo
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATEGORÍAS -->
+    <section class="categories-section" aria-labelledby="categoriesTitle">
+      <h2 class="categories-title" id="categoriesTitle">Explora por categoría</h2>
+      <div class="categories-grid" role="group" aria-label="Filtrar por categoría">
+        <button type="button" class="category-card active" data-category="all" aria-pressed="true">
+          <span class="category-icon" aria-hidden="true"><i class="fas fa-border-all"></i></span>
+          <span class="category-name">Mostrar Todo</span>
+        </button>
+        <button type="button" class="category-card" data-category="proteinas" aria-pressed="false">
+          <span class="category-icon" aria-hidden="true"><i class="fas fa-dumbbell"></i></span>
+          <span class="category-name">Proteínas</span>
+        </button>
+        <button type="button" class="category-card" data-category="vitaminas" aria-pressed="false">
+          <span class="category-icon" aria-hidden="true"><i class="fas fa-pills"></i></span>
+          <span class="category-name">Vitaminas</span>
+        </button>
+        <button type="button" class="category-card" data-category="fajas" aria-pressed="false">
+          <span class="category-icon" aria-hidden="true"><i class="fas fa-tshirt"></i></span>
+          <span class="category-name">Fajas</span>
+        </button>
+        <button type="button" class="category-card" data-category="bolsos" aria-pressed="false">
+          <span class="category-icon" aria-hidden="true"><i class="fas fa-bag-shopping"></i></span>
+          <span class="category-name">Bolsos</span>
+        </button>
+        <button type="button" class="category-card" data-category="accesorios" aria-pressed="false">
+          <span class="category-icon" aria-hidden="true"><i class="fas fa-hand-fist"></i></span>
+          <span class="category-name">Accesorios</span>
+        </button>
+      </div>
+    </section>
+    
+    <!-- CATÁLOGO -->
+    <div id="catalogo">
+      <section class="catalog-section" id="suplementos" aria-labelledby="titleSuplementos">
+        <h2 class="section-title" id="titleSuplementos">
+          Suplementos <span class="section-count" id="countSuplementos"></span>
+        </h2>
+        <div class="grid-container" id="gridSuplementos"></div>
+        <p class="empty-section" id="emptySuplementos" hidden>No hay suplementos que coincidan con tu búsqueda.</p>
+      </section>
+
+      <section class="catalog-section" id="accesorios" aria-labelledby="titleAccesorios">
+        <h2 class="section-title" id="titleAccesorios">
+          Accesorios <span class="section-count" id="countAccesorios"></span>
+        </h2>
+        <div class="grid-container" id="gridAccesorios"></div>
+        <p class="empty-section" id="emptyAccesorios" hidden>No hay accesorios que coincidan con tu búsqueda.</p>
+      </section>
+
+      <div class="global-empty" id="globalEmpty" hidden>
+        <i class="fas fa-search" aria-hidden="true"></i>
+        <p>No encontramos productos para tu búsqueda.</p>
+        <button type="button" class="btn btn-primary" onclick="clearAllFilters()">Ver todos los productos</button>
+      </div>
+    </div>
+
+    <!-- CÓMO COMPRAR -->
+    <section class="how-section" id="como-comprar" aria-labelledby="howTitle">
+      <h2 class="section-title" id="howTitle">¿Cómo comprar?</h2>
+      <div class="how-grid">
+        <div class="how-step">
+          <span class="how-num" aria-hidden="true">1</span>
+          <h3>Elige tus productos</h3>
+          <p>Explora el catálogo y añade al carrito los productos que quieras.</p>
+        </div>
+        <div class="how-step">
+          <span class="how-num" aria-hidden="true">2</span>
+          <h3>Revisa tu carrito</h3>
+          <p>Ajusta cantidades y revisa el total. Todo se guarda automáticamente.</p>
+        </div>
+        <div class="how-step">
+          <span class="how-num" aria-hidden="true">3</span>
+          <h3>Envía por WhatsApp</h3>
+          <p>Un solo clic envía tu pedido completo. Te confirmamos disponibilidad.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-section" aria-labelledby="faqTitle">
+      <h2 class="section-title" id="faqTitle">Preguntas frecuentes</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>¿Cómo hago un pedido?</summary>
+          <p>Explora el catálogo, añade los productos que quieras al carrito y pulsa "Enviar Pedido Completo" para enviarlo por WhatsApp. Te confirmamos disponibilidad y coordinamos el pago y la entrega.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Los productos son originales?</summary>
+          <p>Sí. Trabajamos con productos originales de marcas reconocidas. Cada producto tiene su descripción, características y advertencias.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Cómo se coordina la entrega?</summary>
+          <p>Una vez confirmado el pedido por WhatsApp, coordinamos contigo el lugar y la forma de entrega. Todo se acuerda directamente en la conversación.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Qué pasa si un producto está agotado?</summary>
+          <p>Los productos agotados muestran la etiqueta "AGOTADO" y no se pueden añadir al carrito. Puedes consultarnos por WhatsApp cuándo estarán disponibles.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Puedo cambiar o quitar productos del carrito?</summary>
+          <p>Sí. En el carrito puedes ajustar cantidades con los botones + / −, eliminar productos individualmente o vaciar todo el carrito. Tu carrito se guarda automáticamente.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer" id="contacto">
+    <div class="footer-content">
+      <div class="footer-col">
+        <h4>NOVA Fit Shop</h4>
+        <p>Suplementos y accesorios fitness de la más alta calidad.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <p><i class="fab fa-whatsapp" aria-hidden="true"></i> <a href="https://wa.me/5354436879" target="_blank" rel="noopener noreferrer">+53 5 544 36879</a></p>
+        <p><i class="fab fa-instagram" aria-hidden="true"></i> <a href="https://www.instagram.com/nova_fit.shop/" target="_blank" rel="noopener noreferrer">@nova_fit.shop</a></p>
+      </div>
+      <div class="footer-col">
+        <h4>Información</h4>
+        <p><a href="#como-comprar">Cómo comprar</a></p>
+        <p><a href="#faqTitle">Preguntas frecuentes</a></p>
+        <p><a href="#suplementos">Suplementos</a></p>
+        <p><a href="#accesorios">Accesorios</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="currentYear"></span> <strong>NOVA Fit Shop</strong><span class="tm-mark">™</span> · Todos los derechos reservados.</p>
+      <p class="footer-legal">Fundada en <span id="startYear">2026</span> · Hecho en Cuba <span class="flag">🇨🇺</span></p>
+    </div>
+  </footer>
+
+  <!-- MODAL PRODUCTO -->
+  <div id="productModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-content">
+      <button type="button" class="close-btn" onclick="closeModal()" aria-label="Cerrar ventana de producto">&times;</button>
+      <div class="modal-image">
+        <img id="modalImage" src="" alt="" width="400" height="400">
+      </div>
+      <div class="modal-body">
+        <h2 id="modalTitle">Nombre del Producto</h2>
+        <p id="modalPrice" class="modal-price">$ 0.00</p>
+
+        <div id="modalVariants" class="modal-variants"></div>
+
+        <div class="modal-details">
+          <h4>Características y Funcionalidad:</h4>
+          <p id="modalFeatures"></p>
+          
+          <!-- ID añadido para cambiar el título dinámicamente desde JS -->
+          <h4 id="modalProsTitle">Beneficios:</h4>
+          <ul id="modalPros"></ul>
+        </div>
+
+        <div class="modal-qty-row" id="modalQtyRow">
+          <label for="modalQty">Cantidad</label>
+          <div class="qty-selector">
+            <button type="button" class="qty-btn" onclick="changeModalQty(-1)" aria-label="Reducir cantidad">−</button>
+            <input type="number" id="modalQty" value="1" min="1" max="99" readonly aria-live="polite">
+            <button type="button" class="qty-btn" onclick="changeModalQty(1)" aria-label="Aumentar cantidad">+</button>
+          </div>
+        </div>
+
+        <div id="stockMessage" class="stock-message" hidden>¡AGOTADO!</div>
+
+        <button type="button" id="addToCartBtn" onclick="addToCart()" class="add-to-cart-button">
+          <i class="fas fa-cart-plus" aria-hidden="true"></i> Añadir al Carrito
+        </button>
+        <a id="whatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="whatsapp-button">
+          <i class="fab fa-whatsapp" aria-hidden="true"></i> Reservar por WhatsApp
+        </a>
+        <button type="button" onclick="shareProduct()" class="share-button" id="shareProductBtn">
+          <i class="fas fa-share-alt" aria-hidden="true"></i> Compartir este producto
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL CARRITO -->
+  <div id="cartModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="cartModalTitle" hidden>
+    <div class="modal-content">
+      <button type="button" class="close-btn" onclick="closeCartModal()" aria-label="Cerrar carrito">&times;</button>
+      <h2 id="cartModalTitle">Tu Carrito</h2>
+      <div id="cartItemsList" class="cart-items-list"></div>
+      <div class="cart-total">
+        Total (<span id="cartItemsCount">0</span> items): <span id="cartTotalPrice">$ 0</span>
+      </div>
+
+      <button type="button" id="clearCartBtn" class="clear-cart-btn" onclick="clearCart()" aria-label="Eliminar todos los productos del carrito">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 6h18" opacity="0.4"/>
+          <path d="M6 6 L7 20 a2 2 0 0 0 2 2 h6 a2 2 0 0 0 2 -2 L18 6"/>
+          <line x1="10" y1="10" x2="10" y2="17"/>
+          <line x1="14" y1="10" x2="14" y2="17"/>
+        </svg>
+        <span>Eliminar todo</span>
+      </button>
+
+      <a id="checkoutBtn" href="#" target="_blank" rel="noopener noreferrer" class="whatsapp-button" style="margin-top: 20px;">
+        <i class="fab fa-whatsapp" aria-hidden="true"></i> Enviar Pedido Completo
+      </a>
+      <button type="button" onclick="closeCartModal()" class="share-button" style="margin-top: 10px;">
+        <i class="fas fa-store" aria-hidden="true"></i> Seguir explorando
+      </button>
+    </div>
+  </div>
+
+  <button type="button" id="backToTopBtn" onclick="scrollToTop()" title="Volver arriba" aria-label="Volver arriba">
+    <i class="fas fa-arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <a href="https://wa.me/5354436879?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20NOVA%20Fit%20Shop" target="_blank" rel="noopener noreferrer" class="whatsapp-float-btn" aria-label="Contactar por WhatsApp">
+    <i class="fab fa-whatsapp" aria-hidden="true"></i>
+  </a>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
