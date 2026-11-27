@@ -891,29 +891,6 @@ function renderCart() {
 
   if (cart.length === 0) {
     list.innerHTML = '<p class="cart-empty">Tu carrito está vacío. ¡Explora nuestros productos!</p>';
-    // Notificar al backend (Sheets + Telegram) antes de abrir WhatsApp
-const itemsPayload = cart.map(item => {
-  const p = PRODUCTS[item.id];
-  const variants = item.variants && Object.keys(item.variants).length
-    ? ` (${Object.entries(item.variants).map(([k, v]) => `${k}:${v}`).join(', ')})`
-    : '';
-  return { name: `${p.title}${variants}`, qty: item.quantity };
-});
-
-const totalValue = cart.reduce((s, it) => s + (PRODUCTS[it.id]?.price || 0) * it.quantity, 0);
-
-const checkoutBtn = document.getElementById('checkoutBtn');
-checkoutBtn.addEventListener('click', () => {
-  fetch('https://script.google.com/macros/s/AKfycbw1mnetKXoPdaQgTAvCWdmZ2Y2IOROmNMK1Cgu7GSOhIOF1IqqrF84StJAjJdn33B6r/exec', {
-    method: 'POST',
-    mode: 'no-cors',
-    body: JSON.stringify({
-      items: itemsPayload,
-      total: totalValue,
-      whatsapp: 'el-cliente-por-whatsapp'
-    })
-  }).catch(() => {});
-}, { once: true });
     checkoutBtn.style.display = 'none';
     clearBtn.style.display = 'none';
     document.getElementById('cartTotalPrice').textContent = formatPrice(0);
