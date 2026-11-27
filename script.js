@@ -1356,33 +1356,3 @@ window.changeModalQty = changeModalQty;
 window.clearCart = clearCart;
 window.clearAllFilters = clearAllFilters;
 window.scrollToTop = scrollToTop;
-
-const SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQe-ak88TrSPHnaOp044FTAO9O8OrXZ8qX9D65wMo3zaljbut1Wt87Cpmsg6C5fqS8oNNu4djD0m1DS/pubhtml?gid=0&single=true';
-
-async function loadProducts() {
-  const res = await fetch(SHEET_CSV_URL);
-  if (!res.ok) throw new Error('No se pudo cargar el Sheet');
-  const csv = await res.text();
-
-  const rows = Papa.parse(csv, { header: true, skipEmptyLines: true }).data;
-
-  PRODUCTS = {};
-  rows.forEach(r => {
-    if (!r.id) return;
-    PRODUCTS[r.id] = {
-      title: r.title,
-      price: Number(r.price) || 0,
-      category: r.category,
-      image: r.image,
-      alt: r.title,
-      desc: r.desc || '',
-      features: r.features || '',
-      pros: r.pros ? r.pros.split('|').map(s => s.trim()).filter(Boolean) : [],
-      badge: r.badge || undefined,
-      agotado: (r.agotado || '').toUpperCase() === 'SI',
-      variants: r.variants ? JSON.parse(r.variants) : undefined,
-      variantImages: r.variantImages ? JSON.parse(r.variantImages) : undefined,
-      agotados: r.agotados ? JSON.parse(r.agotados) : undefined
-    };
-  });
-}
