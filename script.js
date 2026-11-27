@@ -891,6 +891,29 @@ function renderCart() {
 
   if (cart.length === 0) {
     list.innerHTML = '<p class="cart-empty">Tu carrito está vacío. ¡Explora nuestros productos!</p>';
+    // Notificar al backend (Sheets + Telegram) antes de abrir WhatsApp
+const itemsPayload = cart.map(item => {
+  const p = PRODUCTS[item.id];
+  const variants = item.variants && Object.keys(item.variants).length
+    ? ` (${Object.entries(item.variants).map(([k, v]) => `${k}:${v}`).join(', ')})`
+    : '';
+  return { name: `${p.title}${variants}`, qty: item.quantity };
+});
+
+const totalValue = cart.reduce((s, it) => s + (PRODUCTS[it.id]?.price || 0) * it.quantity, 0);
+
+const checkoutBtn = document.getElementById('checkoutBtn');
+checkoutBtn.addEventListener('click', () => {
+  fetch('https://script.google.com/macros/s/AKfycbw1mnetKXoPdaQgTAvCWdmZ2Y2IOROmNMK1Cgu7GSOhIOF1IqqrF84StJAjJdn33B6r/exec', {
+    method: 'POST',
+    mode: 'no-cors',
+    body: JSON.stringify({
+      items: itemsPayload,
+      total: totalValue,
+      whatsapp: 'el-cliente-por-whatsapp'
+    })
+  }).catch(() => {});
+}, { once: true });
     checkoutBtn.style.display = 'none';
     clearBtn.style.display = 'none';
     document.getElementById('cartTotalPrice').textContent = formatPrice(0);
@@ -1356,3 +1379,33 @@ window.changeModalQty = changeModalQty;
 window.clearCart = clearCart;
 window.clearAllFilters = clearAllFilters;
 window.scrollToTop = scrollToTop;
+
+const SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQe-ak88TrSPHnaOp044FTAO9O8OrXZ8qX9D65wMo3zaljbut1Wt87Cpmsg6C5fqS8oNNu4djD0m1DS/pubhtml?gid=0&single=true';
+
+async function loadProducts() {
+  const res = await fetch(SHEET_CSV_URL);
+  if (!res.ok) throw new Error('No se pudo cargar el Sheet');
+  const csv = await res.text();
+
+  const rows = Papa.parse(csv, { header: true, skipEmptyLines: true }).data;
+
+  PRODUCTS = {};
+  rows.forEach(r => {
+    if (!r.id) return;
+    PRODUCTS[r.id] = {
+      title: r.title,
+      price: Number(r.price) || 0,
+      category: r.category,
+      image: r.image,
+      alt: r.title,
+      desc: r.desc || '',
+      features: r.features || '',
+      pros: r.pros ? r.pros.split('|').map(s => s.trim()).filter(Boolean) : [],
+      badge: r.badge || undefined,
+      agotado: (r.agotado || '').toUpperCase() === 'SI',
+      variants: r.variants ? JSON.parse(r.variants) : undefined,
+      variantImages: r.variantImages ? JSON.parse(r.variantImages) : undefined,
+      agotados: r.agotados ? JSON.parse(r.agotados) : undefined
+    };
+  });
+}
