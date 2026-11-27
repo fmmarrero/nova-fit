@@ -30,7 +30,7 @@ function getColorHex(name) {
 const PRODUCTS = {
   // --- PROTEÍNAS ---
   proteina_fresa: {
-    title: 'Proteína Sixstar 5050', price: 38, category: 'proteinas',
+    title: 'Proteína Sixstar', price: 38, category: 'proteinas',
     image: 'img/proteina_fresa.jpg', alt: 'Proteína Sixstar Strawberry Smoothie',
     desc: '30g de proteína por scoop. 6.6g de BCAAs. Sabor: Smoothie de Fresa.',
     features: 'Proteína de suero de alta calidad con 30g por scoop. Contiene 6.6g de BCAAs para recuperación muscular. Sabor Smoothie de Fresa, Helado de Vainilla, Triple Chocolate.',
