@@ -1196,13 +1196,15 @@ LOGO NOVA + FRASES: LETRAS INDEPENDIENTES
 }
 .hero-logo-image {
   width: 100%;
-  /* Ajusta este max-width para que sea IGUAL al ancho de la barrita de @NOVA_FIT.SHOP */
-  /* Puedes probar con 350px, 400px o 450px hasta que coincidan los bordes */
-  max-width: 420px; 
+  max-width: 420px;   /* ajusta si quieres el logo más grande/pequeño */
   margin: 0 auto 20px;
-  
-  /* AQUÍ MOVEMOS EL LOGO A LA IZQUIERDA */
-  transform: translateX(-15px); /* Cambia -15px por los píxeles exactos que necesites */
+}
+
+.hero-logo-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
 }
 
 .hero-logo-image img {
