@@ -1,8 +1,31 @@
+// Helper para crear productos: NOVA.nuevo({...}) añade createdAt automáticamente
+window.NOVA = {
+  nuevo(productData) {
+    return { ...productData, createdAt: new Date().toISOString() };
+  }
+};
+
 // =========================================
 // CONSTANTES
 // =========================================
 const WHATSAPP_PHONE = '5354436879';
 const STORAGE_KEY = 'novaCart';
+// Días que un producto se considera "NUEVO"
+const NEW_PRODUCT_DAYS = 30;
+
+// Devuelve true si el producto fue creado hace menos de 30 días
+function isNewProduct(product) {
+  if (!product) return false;
+
+  // Si no tiene fecha, respeta el badge manual antiguo (compatibilidad)
+  if (!product.createdAt) return product.badge === 'new';
+
+  const created = new Date(product.createdAt).getTime();
+  if (Number.isNaN(created)) return false;
+
+  const daysOld = (Date.now() - created) / (1000 * 60 * 60 * 24);
+  return daysOld >= 0 && daysOld <= NEW_PRODUCT_DAYS;
+}
 
 // Mapa de colores -> código hex (para los puntitos del selector)
 const COLOR_HEX = {
@@ -143,7 +166,7 @@ agotados: {
     features: 'Faja de neopreno con cierre de velcro y cremallera. Diseñada para maximizar la sudoración y moldear la cintura.',
     pros: ['Ajuste personalizado', 'Fácil de poner', 'Mayor sudoración'],
     variants: { talla: ['S', 'M', 'L', 'XL'] },
-    agotado: true
+    agotados: { talla: ['M', 'XL', 'L'] }
   },
   faja_nueva: {
     title: 'Faja de Mujer (Ajustable)', price: 12, category: 'fajas',
@@ -229,7 +252,7 @@ agotados: {
     desc: 'Talla: M. Soporte lumbar para levantamiento.',
     features: 'Cinturón de levantamiento SKDK con soporte lumbar y estabilidad.',
     pros: ['Excelente soporte lumbar', 'Mejora la postura', 'Materiales duraderos'],
-    badge: 'new'
+    badge: 'new',
   },
   tobillera: {
     title: 'Par Tobillera Polea', price: 10, category: 'accesorios',
@@ -244,7 +267,7 @@ agotados: {
     desc: 'Para entrenamiento de brazos.',
     features: 'Soporte para muñeca durante levantamiento de pesas.',
     pros: ['Aísla brazos', 'Protege articulaciones'],
-    badge: 'new'
+    badge: 'new',
   },
   bandas: {
     title: 'Set de Bandas', price: 10, category: 'accesorios',
@@ -475,9 +498,9 @@ function renderCatalog() {
     card.setAttribute('aria-label', `Ver detalles de ${p.title}, ${formatPrice(p.price)}`);
 
     let badges = '';
-    if (p.agotado) badges += '<span class="stock-badge">AGOTADO</span>';
-    if (p.badge === 'hot') badges += '<span class="badge-hot">¡MÁS VENDIDO!</span>';
-    if (p.badge === 'new') badges += '<span class="badge-new">NUEVO</span>';
+if (p.agotado) badges += '<span class="stock-badge">AGOTADO</span>';
+if (p.badge === 'hot') badges += '<span class="badge-hot">¡MÁS VENDIDO!</span>';
+if (isNewProduct(p)) badges += '<span class="badge-new">NUEVO</span>';
 
     card.innerHTML = `
       <div class="product-image">
@@ -796,15 +819,15 @@ function renderVariants(p) {
         updateVariantStockUI();
 
         // Si es color o sabor, cambiar la imagen del modal
-        if (isColor || group === 'sabor') {
-          const imgMap = p.variantImages && p.variantImages[group];
+        // Cambia la imagen si el grupo tiene una imagen definida
+// (sirve para sabor, talla, color y cualquier grupo futuro)
+const imgMap = p.variantImages && p.variantImages[group];
 
-          if (imgMap && imgMap[option]) {
-            changeModalImage(imgMap[option], `${p.alt} - ${option}`);
-          } else if (isColor) {
-            changeModalImage(p.image, p.alt);
-          }
-        }
+if (imgMap && imgMap[option]) {
+  changeModalImage(imgMap[option], `${p.alt} - ${option}`);
+} else if (isColor) {
+  changeModalImage(p.image, p.alt);
+}
       });
 
       optionsDiv.appendChild(btn);
