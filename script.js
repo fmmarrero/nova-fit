@@ -409,6 +409,7 @@ agotados: {
     features: 'Bolso tipo hobo. Ideal para el día a día o el gimnasio.',
     pros: ['Elegante', 'Cómodo de llevar', 'Material de alta calidad'],
     variants: { color: ['Rosa', 'Negro', 'Verde'] },
+    agotados: { color: ['Rosa', 'Negro',] },
     variantImages: {
       color: {
         'Rosa':  'img/bolso4_rosa.jpg',
