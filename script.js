@@ -76,7 +76,7 @@ agotados: {
 }
   },
   creatina: {
-    title: 'Creatina Monohidratada Nutrex', price: 28, category: 'proteinas',
+    title: 'Creatina Monohidratada Nutrex', price: 25, category: 'proteinas',
     image: 'img/creatina.jpg', alt: 'Creatina Monohidratada Nutrex',
     desc: '5g de creatina por scoop. 60 servicios. Sin sabor.',
     features: 'Creatina monohidratada micronizada pura. 5g por scoop. 60 servicios. Sin sabor.',
@@ -151,7 +151,7 @@ agotados: {
 
   // --- FAJAS ---
   faja: {
-    title: 'Faja de Mujer (Cierre)', price: 12, category: 'fajas',
+    title: 'Faja de Mujer (Tirantes)', price: 12, category: 'fajas',
     image: 'img/faja_mujer_cierre.jpg', alt: 'Faja de Mujer con cierre',
     desc: 'Tallas: S, M. Compresión abdominal con cierre.',
     features: 'Tallas S, M. Compresión abdominal con cierre.',
@@ -244,7 +244,8 @@ agotados: {
     image: 'img/rinonera_nueva.jpg', alt: 'Riñonera Deportiva ergonómica',
     desc: 'Diseño ergonómico con múltiples bolsillos.',
     features: 'Riñonera deportiva de alta calidad, diseñada para llevar tus pertenencias esenciales durante el entrenamiento.',
-    pros: ['Múltiples compartimentos', 'Material duradero y resistente al agua', 'Diseño ergonómico']
+    pros: ['Múltiples compartimentos', 'Material duradero y resistente al agua', 'Diseño ergonómico'],
+    agotado: true
   },
   cinturon_skdk: {
     title: 'Cinturón SKDK', price: 20, category: 'accesorios',
@@ -262,8 +263,8 @@ agotados: {
     pros: ['Aísla glúteo', 'Versátil']
   },
   muñequera: {
-    title: 'Muñequera para entrenamiento', price: 6, category: 'accesorios',
-    image: 'img/muñequera.jpg', alt: 'Muñequera para entrenamiento',
+    title: 'Muñequera', price: 6, category: 'accesorios',
+    image: 'img/muñequera.jpg', alt: 'Muñequera',
     desc: 'Para entrenamiento de brazos.',
     features: 'Soporte para muñeca durante levantamiento de pesas.',
     pros: ['Aísla brazos', 'Protege articulaciones'],

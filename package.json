@@ -1,1 +1,6 @@
-{}
+{
+  "dependencies": {
+    "@vercel/analytics": "^2.0.1",
+    "vercel-analytics-api": "^0.2.1"
+  }
+}
