@@ -388,7 +388,7 @@ agotados: {
     }
   },
   bolso3: {
-    title: 'Bolso Deportivo GYM (Cilindrico)', price: 15, category: 'bolsos',
+    title: 'Bolso Deportivo GYM (Cilindrico)', price: 12, category: 'bolsos',
     image: 'img/bolso_gym.jpg', alt: 'Bolso Deportivo GYM negro',
     desc: 'Negro, diseño GYM.',
     features: 'Bolso negro con logo GYM. Correa ajustable y compartimentos.',
@@ -401,7 +401,7 @@ agotados: {
     desc: 'Negro, diseño GYM. Compartimentos.',
     features: 'Bolso negro con logo GYM. Correa ajustable y compartimentos.',
     pros: ['Resistente', 'Capacidad media', 'Diseño deportivo'],
-    badge: 'hot'
+    agotado: true
   },
   bolso4: {
     title: 'Bolso de Hombro', price: 20, category: 'bolsos',
