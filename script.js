@@ -248,7 +248,7 @@ agotados: {
     agotado: true
   },
   cinturon_skdk: {
-    title: 'Cinturón SKDK', price: 20, category: 'accesorios',
+    title: 'Cinturón SKDK', price: 23, category: 'accesorios',
     image: 'img/cinturon_skdk.jpg', alt: 'Cinturón SKDK talla M',
     desc: 'Talla: M. Soporte lumbar para levantamiento.',
     features: 'Cinturón de levantamiento SKDK con soporte lumbar y estabilidad.',
