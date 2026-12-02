@@ -72,7 +72,7 @@ variantImages: {
 },
 
 agotados: {
-  sabor: ['Chocolate']
+  sabor: ['Chocolate', 'Vainilla']
 }
   },
   creatina: {
@@ -222,7 +222,8 @@ agotados: {
     desc: 'Tallas: M, L.',
     features: 'Tallas M, L. Ayuda a mantener espalda recta.',
     pros: ['Corrige postura', 'Alivia dolor de espalda'],
-    variants: { talla: ['M', 'L'] }
+    variants: { talla: ['M', 'L'] },
+    agotados: { talla: ['L'] }
   },
   brazalete: {
     title: 'Brazalete para Móvil', price: 6, category: 'accesorios',
@@ -329,6 +330,7 @@ agotados: {
     features: 'Toalla de microfibra.',
     pros: ['Secado rápido', 'Compacta'],
     variants: { color: ['Gris', 'Negro'] },
+    agotados: { color: ['Gris'] },
     variantImages: {
       color: {
         'Negro':  'img/toalla.jpg',
@@ -344,6 +346,7 @@ agotados: {
     features: 'Capacidad 500ml. Incluye mezclador de rejilla.',
     pros: ['Mezcla perfecta', 'Portátil', 'Fácil de limpiar'],
     variants: { color: ['Negro', 'Blanco', 'Rosa', 'Verde', 'Azul', 'Morado'] },
+    agotados: { color: ['Negro'] },
     variantImages: {
       color: {
         'Negro':  'img/shaker.jpg',
@@ -379,11 +382,13 @@ agotados: {
     features: 'Bolso cilíndrico con asas.',
     pros: ['Diseño moderno', 'Buena capacidad'],
     variants: { color: ['Lila', 'Rosa', 'Negro'] },
+    agotados: { color: ['Negro'] },
     variantImages: {
       color: {
         'Lila': 'img/bolso2_lila.jpg',
         'Rosa': 'img/bolso2_rosa.jpg',
-        'Negro': 'img/bolso_LOOK.jpg'
+        'Negro': 'img/bolso_LOOK.jpg',
+        
       }
     }
   },
