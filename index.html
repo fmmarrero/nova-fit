@@ -52,58 +52,78 @@
 <body>
   <a href="#catalogo" class="skip-link">Saltar al catálogo</a>
 
-  <!-- HEADER STICKY -->
-  <header class="site-header" id="siteHeader">
-    <div class="header-inner">
-      <a href="#" class="header-logo" aria-label="NOVA Fit Shop, ir al inicio">NOVA</a>
-
-      <nav class="header-nav" aria-label="Navegación principal">
-        <a href="#suplementos">Suplementos</a>
-        <a href="#accesorios">Accesorios</a>
-        <a href="#como-comprar">Cómo comprar</a>
-        <a href="#contacto">Contacto</a>
-      </nav>
-
-      <div class="header-actions">
-        <button type="button" class="header-icon-btn header-cart-btn" id="headerCartBtn" aria-label="Abrir carrito de compras">
-          <i class="fas fa-shopping-cart" aria-hidden="true"></i>
-          <span id="cartCount" class="cart-count" aria-live="polite">0</span>
-        </button>
+  <!-- NUEVO CONTENEDOR STICKY (Banner + Header) -->
+  <div class="sticky-header-group">
+    
+    <!-- BANNER OFERTA -->
+    <div class="promo-banner" role="region" aria-label="Oferta especial de diciembre">
+      <div class="promo-banner-inner">
+        <i class="fas fa-gift promo-icon" aria-hidden="true"></i>
+        <p class="promo-text">
+          <strong>¡Oferta Especial!</strong>
+          Por todo el mes de diciembre: si tu compra excede los
+          <span class="promo-amount">$30</span> te llevas un
+          <strong>llavero</strong> de tu elección como regalo, y si excede los
+          <span class="promo-amount">$50</span> te llevas un
+          <strong>shaker</strong> de tu elección.
+        </p>
+        <i class="fas fa-star promo-icon promo-icon-right" aria-hidden="true"></i>
       </div>
     </div>
 
-    <div class="header-search-row">
-      <div class="search-wrapper">
-        <i class="fas fa-search search-icon" aria-hidden="true"></i>
-        <label for="searchInput" class="visually-hidden">Buscar productos</label>
-        <input type="search" id="searchInput" placeholder="Buscar producto (ej. Proteína, Faja...)" autocomplete="off">
-        <button type="button" id="searchClearBtn" class="search-clear-btn" aria-label="Limpiar búsqueda" hidden>
-          <i class="fas fa-times" aria-hidden="true"></i>
-        </button>
-      </div>
-    </div>
+    <!-- HEADER STICKY -->
+    <header class="site-header" id="siteHeader">
+      <div class="header-inner">
+        <a href="#" class="header-logo" aria-label="NOVA Fit Shop, ir al inicio">NOVA</a>
 
-    <div class="active-filters" id="activeFilters" role="status" aria-live="polite"></div>
-  </header>
+        <nav class="header-nav" aria-label="Navegación principal">
+          <a href="#suplementos">Suplementos</a>
+          <a href="#accesorios">Accesorios</a>
+          <a href="#como-comprar">Cómo comprar</a>
+          <a href="#contacto">Contacto</a>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" class="header-icon-btn header-cart-btn" id="headerCartBtn" aria-label="Abrir carrito de compras">
+            <i class="fas fa-shopping-cart" aria-hidden="true"></i>
+            <span id="cartCount" class="cart-count" aria-live="polite">0</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="header-search-row">
+        <div class="search-wrapper">
+          <i class="fas fa-search search-icon" aria-hidden="true"></i>
+          <label for="searchInput" class="visually-hidden">Buscar productos</label>
+          <input type="search" id="searchInput" placeholder="Buscar producto (ej. Proteína, Faja...)" autocomplete="off">
+          <button type="button" id="searchClearBtn" class="search-clear-btn" aria-label="Limpiar búsqueda" hidden>
+            <i class="fas fa-times" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="active-filters" id="activeFilters" role="status" aria-live="polite"></div>
+    </header>
+  </div>
 
   <main>
     <!-- HERO -->
     <section class="hero-section">
       <div class="hero-overlay"></div>
       <div class="hero-content">
-  <div class="hero-logo-image">
-    <img src="img/logo-nova.png">
-  </div>
-  <div class="hero-social">
-    <a href="https://www.instagram.com/nova_fit.shop/" target="_blank" rel="noopener noreferrer">@NOVA_FIT.SHOP</a>
-  </div>
-  <div class="hero-cta">
-    <a href="#catalogo" class="btn btn-primary">Explorar catálogo</a>
-    <button type="button" onclick="shareCatalog()" class="btn btn-secondary">
-      <i class="fas fa-share-alt" aria-hidden="true"></i> Compartir catálogo
-    </button>
-  </div>
-</div>
+        <div class="hero-logo-image">
+          <img src="img/logo-nova.png" alt="NOVA Fit Shop">
+        </div>
+        <div class="hero-social">
+          <a href="https://www.instagram.com/nova_fit.shop/" target="_blank" rel="noopener noreferrer">@NOVA_FIT.SHOP</a>
+        </div>
+        <div class="hero-cta">
+          <a href="#catalogo" class="btn btn-primary">Explorar catálogo</a>
+          <button type="button" onclick="shareCatalog()" class="btn btn-secondary">
+            <i class="fas fa-share-alt" aria-hidden="true"></i> Compartir catálogo
+          </button>
+        </div>
+      </div>
     </section>
 
     <!-- CATEGORÍAS -->
@@ -255,7 +275,6 @@
           <h4>Características y Funcionalidad:</h4>
           <p id="modalFeatures"></p>
           
-          <!-- ID añadido para cambiar el título dinámicamente desde JS -->
           <h4 id="modalProsTitle">Beneficios:</h4>
           <ul id="modalPros"></ul>
         </div>

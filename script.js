@@ -60,20 +60,18 @@ const PRODUCTS = {
     pros: ['Alta absorción', 'Mejora recuperación', 'Sabor agradable'],
     badge: 'new',
     variants: {
-  sabor: ['Chocolate', 'Fresa', 'Vainilla']
-},
-
-variantImages: {
-  sabor: {
-    Chocolate: 'img/whey_protein.jpg',
-    Fresa: 'img/proteina_fresa.jpg',
-    Vainilla: 'img/vainilla.jpg'
-  }
-},
-
-agotados: {
-  sabor: ['Chocolate', 'Vainilla']
-}
+      sabor: ['Chocolate', 'Fresa', 'Vainilla']
+    },
+    variantImages: {
+      sabor: {
+        Chocolate: 'img/whey_protein.jpg',
+        Fresa: 'img/proteina_fresa.jpg',
+        Vainilla: 'img/vainilla.jpg'
+      }
+    },
+    agotados: {
+      sabor: ['Chocolate', 'Vainilla']
+    }
   },
   creatina: {
     title: 'Creatina Monohidratada Nutrex', price: 25, category: 'proteinas',
@@ -337,7 +335,6 @@ agotados: {
         'Gris': 'img/toalla_gris.jpg'
       }
     }
-
   },
   shaker: {
     title: 'Shaker', price: 10, category: 'accesorios',
@@ -388,7 +385,6 @@ agotados: {
         'Lila': 'img/bolso2_lila.jpg',
         'Rosa': 'img/bolso2_rosa.jpg',
         'Negro': 'img/bolso_LOOK.jpg',
-        
       }
     }
   },
@@ -415,7 +411,7 @@ agotados: {
     features: 'Bolso tipo hobo. Ideal para el día a día o el gimnasio.',
     pros: ['Elegante', 'Cómodo de llevar', 'Material de alta calidad'],
     variants: { color: ['Rosa', 'Negro', 'Verde'] },
-    agotados: { color: ['Rosa', 'Negro',] },
+    agotados: { color: ['Rosa', 'Negro'] },
     variantImages: {
       color: {
         'Rosa':  'img/bolso4_rosa.jpg',
@@ -505,9 +501,9 @@ function renderCatalog() {
     card.setAttribute('aria-label', `Ver detalles de ${p.title}, ${formatPrice(p.price)}`);
 
     let badges = '';
-if (p.agotado) badges += '<span class="stock-badge">AGOTADO</span>';
-if (p.badge === 'hot') badges += '<span class="badge-hot">¡MÁS VENDIDO!</span>';
-if (isNewProduct(p)) badges += '<span class="badge-new">NUEVO</span>';
+    if (p.agotado) badges += '<span class="stock-badge">AGOTADO</span>';
+    if (p.badge === 'hot') badges += '<span class="badge-hot">¡MÁS VENDIDO!</span>';
+    if (isNewProduct(p)) badges += '<span class="badge-new">NUEVO</span>';
 
     card.innerHTML = `
       <div class="product-image">
@@ -622,7 +618,8 @@ function setCategory(category) {
     : (category === 'proteinas' || category === 'vitaminas') ? 'suplementos' : 'accesorios';
   const target = document.getElementById(targetId);
   if (target) {
-    const offset = target.getBoundingClientRect().top + window.scrollY - 140;
+    // Descuenta la altura del header y del banner (en modo compacto al hacer scroll)
+    const offset = target.getBoundingClientRect().top + window.scrollY - 170;
     window.scrollTo({ top: offset, behavior: 'smooth' });
   }
 }
@@ -657,7 +654,6 @@ function changeModalImage(src, alt) {
 }
 
 // Comprueba si una combinación concreta está agotada.
-// Configura cada producto con agotados: { sabor: ['Vainilla'] }.
 function isVariantOutOfStock(product, variants = currentVariants) {
   if (!product) return true;
   if (product.agotado) return true;
@@ -666,7 +662,6 @@ function isVariantOutOfStock(product, variants = currentVariants) {
     return Array.isArray(unavailable) && unavailable.includes(value);
   });
 }
-
 
 function updateVariantStockUI() {
   const p = PRODUCTS[currentProductId];
@@ -679,27 +674,19 @@ function updateVariantStockUI() {
   const qtyRow = document.getElementById('modalQtyRow');
   const shareBtn = document.getElementById('shareProductBtn');
 
-  // Mostrar u ocultar el cartel principal
   stockMessage.hidden = !unavailable;
 
   if (unavailable) {
-    // Ocultar los botones de reserva y carrito
     whatsappBtn.style.display = 'none';
     addBtn.style.display = 'none';
-
-    // Ocultar cantidad y compartir
     qtyRow.style.display = 'none';
     shareBtn.style.display = 'none';
-
   } else {
-    // Mostrar los botones cuando la variante está disponible
     whatsappBtn.style.display = 'flex';
     addBtn.style.display = 'flex';
-
     qtyRow.style.display = 'flex';
     shareBtn.style.display = 'flex';
 
-    // Restaurar botón de WhatsApp
     const selected = Object.entries(currentVariants)
       .map(([k, v]) => `${k}: ${v}`)
       .join(', ');
@@ -711,13 +698,11 @@ function updateVariantStockUI() {
     whatsappBtn.classList.remove('out-of-stock-button');
     whatsappBtn.removeAttribute('aria-disabled');
 
-    // Restaurar botón del carrito
     addBtn.disabled = false;
     addBtn.innerHTML = '<i class="fas fa-cart-plus" aria-hidden="true"></i> Añadir al Carrito';
     addBtn.classList.remove('out-of-stock-button');
   }
 }
-
 
 // =========================================
 // MODAL PRODUCTO
@@ -731,7 +716,6 @@ function openModal(id) {
   currentVariants = {};
   currentModalQty = 1;
 
-  // Imagen base + fallback
   const modalImg = document.getElementById('modalImage');
   modalImg.dataset.base = p.image;
   modalImg.dataset.attempt = '0';
@@ -746,7 +730,6 @@ function openModal(id) {
   document.getElementById('modalPrice').textContent = formatPrice(p.price);
   document.getElementById('modalFeatures').textContent = p.features;
 
-  // Título dinámico
   const titleEl = document.getElementById('modalProsTitle');
   if (p.category === 'accesorios' || p.category === 'bolsos') {
     titleEl.textContent = 'Detalles del producto:';
@@ -799,7 +782,6 @@ function renderVariants(p) {
       btn.setAttribute('aria-pressed', 'false');
       btn.setAttribute('aria-label', `${isColor ? 'Color' : group} ${option}`);
 
-      // Puntito de color (solo para grupo "color")
       if (isColor) {
         const dot = document.createElement('span');
         dot.className = 'color-dot';
@@ -813,7 +795,6 @@ function renderVariants(p) {
       btn.appendChild(text);
 
       btn.addEventListener('click', () => {
-        // Deseleccionar los del mismo grupo
         optionsDiv.querySelectorAll('.variant-btn').forEach(b => {
           b.classList.remove('selected');
           b.setAttribute('aria-pressed', 'false');
@@ -825,16 +806,12 @@ function renderVariants(p) {
 
         updateVariantStockUI();
 
-        // Si es color o sabor, cambiar la imagen del modal
-        // Cambia la imagen si el grupo tiene una imagen definida
-// (sirve para sabor, talla, color y cualquier grupo futuro)
-const imgMap = p.variantImages && p.variantImages[group];
-
-if (imgMap && imgMap[option]) {
-  changeModalImage(imgMap[option], `${p.alt} - ${option}`);
-} else if (isColor) {
-  changeModalImage(p.image, p.alt);
-}
+        const imgMap = p.variantImages && p.variantImages[group];
+        if (imgMap && imgMap[option]) {
+          changeModalImage(imgMap[option], `${p.alt} - ${option}`);
+        } else if (isColor) {
+          changeModalImage(p.image, p.alt);
+        }
       });
 
       optionsDiv.appendChild(btn);
@@ -1372,6 +1349,18 @@ document.addEventListener('DOMContentLoaded', () => {
     closeModalElement('cartModal');
     document.body.classList.remove('modal-open');
   });
+
+  // =========================================
+  // BANNER OFERTA: Modo Compacto al hacer scroll
+  // =========================================
+  const THRESHOLD = 60;
+
+  function toggleCompact() {
+    document.documentElement.classList.toggle('promo-compact', window.scrollY > THRESHOLD);
+  }
+
+  toggleCompact(); // Comprobar al cargar
+  window.addEventListener('scroll', toggleCompact, { passive: true });
 });
 
 // =========================================
