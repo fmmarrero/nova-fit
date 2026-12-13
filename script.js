@@ -144,7 +144,8 @@ const PRODUCTS = {
     image: 'img/centrum_hombre.jpg', alt: 'Centrum de Hombre 120 tabletas',
     desc: '120 tabletas.',
     features: '120 tabletas. Multivitamínico adaptado al hombre.',
-    pros: ['Cobertura nutricional completa', 'Fácil dosificación']
+    pros: ['Cobertura nutricional completa', 'Fácil dosificación'],
+    agotado: true
   },
 
   // --- FAJAS ---
@@ -204,7 +205,8 @@ const PRODUCTS = {
     image: 'img/rodillera.jpg', alt: 'Rodillera de soporte y compresión',
     desc: 'Soporte y compresión.',
     features: 'Soporte de compresión para rodilla.',
-    pros: ['Estabiliza la articulación', 'Alivia dolor']
+    pros: ['Estabiliza la articulación', 'Alivia dolor'],
+    agotado: true
   },
   corrector: {
     title: 'Corrector de Postura (Mujer)', price: 10, category: 'accesorios',
@@ -379,7 +381,7 @@ const PRODUCTS = {
     features: 'Bolso cilíndrico con asas.',
     pros: ['Diseño moderno', 'Buena capacidad'],
     variants: { color: ['Lila', 'Rosa', 'Negro'] },
-    agotados: { color: ['Negro'] },
+    agotados: { color: ['Negro', 'Lila'] },
     variantImages: {
       color: {
         'Lila': 'img/bolso2_lila.jpg',
